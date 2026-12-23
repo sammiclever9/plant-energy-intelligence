@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "Steel Industry Energy Consumption",
+    "url": "https://doi.org/10.24432/C52G8C",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rows": 35040,
+    "authors": "Sathishkumar V E, Changsun Shin, Yongyun Cho (2021)",
+    "facility": "DAEWOO Steel Co., Gwangyang, South Korea",
+    "year": 2018
+  },
+  "grain": "Hourly energy (sum of four 15-minute intervals), labeled by local start hour.",
+  "unit": "kWh",
+  "horizon": "24 hourly forecasts issued at local midnight before the forecast day, assuming all preceding readings have arrived.",
+  "model": {
+    "name": "Gradient-boosted trees",
+    "key": "boost",
+    "baseline": "Same hour last week",
+    "features": [
+      "hour",
+      "weekday",
+      "weekend",
+      "sin_hour",
+      "cos_hour",
+      "lag_1d",
+      "lag_2d",
+      "lag_3d",
+      "lag_7d",
+      "lag_14d",
+      "lag_21d",
+      "lag_28d",
+      "four_week_median",
+      "previous_day_mean",
+      "previous_day_max",
+      "previous_day_min"
+    ],
+    "selection": "Lowest pooled hourly MAE across August and September expanding-window validation folds. No test tuning.",
+    "validation_mae": {
+      "Same hour last week": 49.8864480874317,
+      "Median of the last four matching weekdays": 42.32352117486339,
+      "Gradient-boosted trees": 35.9578604041668
+    },
+    "folds": {
+      "Same hour last week": [
+        {
+          "start": "2018-08-01",
+          "stop_exclusive": "2018-09-01",
+          "hours": 744,
+          "mae": 55.9604435483871,
+          "rmse": 107.54156340852343,
+          "bias": 4.825577956989249
+        },
+        {
+          "start": "2018-09-01",
+          "stop_exclusive": "2018-10-01",
+          "hours": 720,
+          "mae": 43.60998611111111,
+          "rmse": 83.21487788567485,
+          "bias": 7.092624999999999
+        }
+      ],
+      "Median of the last four matching weekdays": [
+        {
+          "start": "2018-08-01",
+          "stop_exclusive": "2018-09-01",
+          "hours": 744,
+          "mae": 45.97467741935483,
+          "rmse": 83.6985384831804,
+          "bias": 8.847903225806451
+        },
+        {
+          "start": "2018-09-01",
+          "stop_exclusive": "2018-10-01",
+          "hours": 720,
+          "mae": 38.55065972222222,
+          "rmse": 74.91639795117732,
+          "bias": 9.837951388888888
+        }
+      ],
+      "Gradient-boosted trees": [
+        {
+          "start": "2018-08-01",
+          "stop_exclusive": "2018-09-01",
+          "hours": 744,
+          "mae": 39.02531332530856,
+          "rmse": 71.3381100334955,
+          "bias": 3.9730984466978234
+        },
+        {
+          "start": "2018-09-01",
+          "stop_exclusive": "2018-10-01",
+          "hours": 720,
+          "mae": 32.788159052320324,
+          "rmse": 65.24471735377668,
+          "bias": -8.802688100001658
+        }
+      ]
+    },
+    "final_fit_hours": 5880,
+    "warm_up_days": 28
+  },
+  "periods": {
+    "train": "2018-01-29 to 2018-07-31 (initial; 28-day lag warm-up)",
+    "validation": "2018-08-01 to 2018-09-30 (two expanding monthly folds)",
+    "calibration": "2018-10-01 to 2018-10-31 (separate interval-calibration period)",
+    "test": "2018-11-01 to 2018-12-31 (untouched until final evaluation)"
+  },
+  "metrics": {
+    "model": {
+      "mae": 33.83456018205822,
+      "rmse": 66.47088965877172,
+      "bias": -2.024489810065447
+    },
+    "baseline": {
+      "mae": 48.18933743169399,
+      "rmse": 91.50067621618501,
+      "bias": 7.607821038251365
+    },
+    "improvement_pct": 29.788285157443728,
+    "daily_total_mae_kwh": 614.338724590164,
+    "peak_hour_exact_hit_pct": 21.311475409836063,
+    "test_days": 61,
+    "test_hours": 1464,
+    "band_target_pct": 90,
+    "band_test_coverage_pct": 91.80327868852459,
+    "band_halfwidth_kwh": 140.27720355890102
+  },
+  "quality": {
+    "source_rows": 35040,
+    "source_columns": 11,
+    "missing_cells": 0,
+    "duplicate_event_keys": 0,
+    "interval_minutes": 15,
+    "days": 365,
+    "complete_hours": 8760,
+    "zero_intervals": 1,
+    "total_kwh": 959636.71,
+    "rerun_inserted_rows": 0,
+    "csv_sha256": "9b1cee6f9cb9cd9df2b95814ca90a9a2ff15b7f5f1fba0fae3c643e82072eacc",
+    "archive_sha256": "d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef",
+    "timezone": "plant-local civil time (South Korea), no UTC conversion"
+  },
+  "notes": [
+    "Historical single-site demonstration, not live telemetry or a client deployment.",
+    "Highest hourly energy is a proxy for highest hourly average load; not a utility 15-minute billing-demand peak.",
+    "Intervals use an empirical October absolute-error band; no simultaneous daily or future coverage guarantee.",
+    "The model never sees realized load class, reactive power, CO2, power factor, or same-day measured usage as a predictor.",
+    "Tariff inputs, if shown, are user-defined scenarios; they are not measured costs or verified savings."
+  ]
+}
