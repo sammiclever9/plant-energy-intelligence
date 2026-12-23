@@ -5,11 +5,11 @@ Can a plant manager get a more reliable hourly energy plan for tomorrow than sim
 
 ## Power BI interactive report
 
-![Plant Energy forecast review with KPI cards and hourly error comparison](powerbi/preview.png)
+![Plant Energy forecast review with KPI cards and hourly error comparison](powerbi/dashboard.png)
 
-*The PNG is a data-driven rendering of the report layout, not a native Power BI screenshot.*
+*Native Power BI Desktop report export, rendered to PNG from Power BI's PDF output. All slicers cleared. The image is static; open the PBIP for interaction.*
 
-**[Open the Power BI project and instructions](powerbi/)** — download or clone the entire repository, open `powerbi/PlantEnergy.pbip` in Power BI Desktop for Windows, then refresh the embedded snapshot. Use the month and day slicers to compare forecast, observed energy, and benchmark error. The source and metrics passed offline checks; native Desktop loading and interaction still require verification.
+**[Open the Power BI project and instructions](powerbi/)** — download or clone the entire repository, open `powerbi/PlantEnergy.pbip` in Power BI Desktop for Windows, then refresh the embedded snapshot. Use the month and day slicers to compare forecast, observed energy, and benchmark error. Offline source checks passed. On Windows, the opened report was refreshed, matched all four headline values, and the November slicer recalculated the comparison (36.48 vs. 56.74 kWh MAE; 35.70% less error). The pre-opened copy and exported canvas matched the repository design and figures; exact-commit native loading was not separately attested.
 
 ## The answer on this benchmark
 
