@@ -3,6 +3,14 @@
 
 Can a plant manager get a more reliable hourly energy plan for tomorrow than simply copying last week? This reproducible project turns real industrial meter readings into a day-ahead forecast and a browser-ready replay. It asks an equally important question: **is the forecast precise enough to act on?**
 
+## Power BI interactive report
+
+![Plant Energy forecast review with KPI cards and hourly error comparison](powerbi/preview.png)
+
+*The PNG is a data-driven rendering of the report layout, not a native Power BI screenshot.*
+
+**[Open the Power BI project and instructions](powerbi/)** — download or clone the entire repository, open `powerbi/PlantEnergy.pbip` in Power BI Desktop for Windows, then refresh the embedded snapshot. Use the month and day slicers to compare forecast, observed energy, and benchmark error. The source and metrics passed offline checks; native Desktop loading and interaction still require verification.
+
 ## The answer on this benchmark
 
 | November–December 2018, 61 days | Same hour last week | Gradient-boosted trees |

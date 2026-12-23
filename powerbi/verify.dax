@@ -1,0 +1,19 @@
+// All selections cleared: 1,464 hours, 61 days, 33.83/48.19 kWh MAE,
+// 29.79% improvement, 21.3% peak-hour match, 91.8% band coverage.
+EVALUATE
+ROW(
+    "Test hours", [Test hours], "Test days", [Test days],
+    "Model MAE", [Model MAE], "Baseline MAE", [Baseline MAE],
+    "Error reduction", [Error reduction], "Peak-hour match", [Peak-hour match],
+    "Band coverage", [Band coverage]
+)
+
+// November = 720 hours; December = 744. Filtered scores are calculated
+// from hourly errors, not by averaging percentages across months.
+EVALUATE
+SUMMARIZECOLUMNS(
+    Hourly[Month],
+    "Test hours", [Test hours], "Model MAE", [Model MAE],
+    "Baseline MAE", [Baseline MAE], "Error reduction", [Error reduction]
+)
+ORDER BY Hourly[Month]
