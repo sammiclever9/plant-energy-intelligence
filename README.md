@@ -5,7 +5,7 @@ Can a plant manager get a more reliable hourly energy plan for tomorrow than sim
 
 ## Explore online (no installation needed)
 
-**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/plant-energy.html) · [Open the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/plant-energy-studio.html)**
+**[Visit the live Intelligence Hub](https://cleverstreams.com/plant-energy.html) · [Open the interactive Launch Studio](https://cleverstreams.com/plant-energy-studio.html)**
 
 These public demos open directly in a web browser. No Power BI Desktop, Python, or local server is required.
 
