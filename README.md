@@ -3,6 +3,12 @@
 
 Can a plant manager get a more reliable hourly energy plan for tomorrow than simply copying last week? This reproducible project turns real industrial meter readings into a day-ahead forecast and a browser-ready replay. It asks an equally important question: **is the forecast precise enough to act on?**
 
+## Explore online (no installation needed)
+
+**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/plant-energy.html) · [Open the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/plant-energy-studio.html)**
+
+These public demos open directly in a web browser. No Power BI Desktop, Python, or local server is required.
+
 ## Power BI interactive report
 
 ![Plant Energy forecast review with KPI cards and hourly error comparison](powerbi/dashboard.png)
@@ -37,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The pinned UCI ZIP is bundled for offline data access after installation. If absent, the pipeline downloads the pinned source from UCI and verifies its SHA-256; a changed source fails closed instead of silently changing results. The input ZIP is never overwritten by a normal run. Models train in memory on CPU; no API key, managed database, or cloud account is needed. Storage: a small SQLite database plus two JSON outputs. CI repeats the command and tests; local tests are run before delivery. Recipes here are not assertions that hosted CI has already run.
 
-## Try the Hub and Launch Studio
+## Optional: Run the Hub and Launch Studio locally (developers)
 
 The client-facing pages are included under `web/`. They are static and read the very same `outputs/studio.json` the tested model emits, so rebuilding the pipeline updates the replay without copying files. From this project root:
 
@@ -45,7 +51,7 @@ The client-facing pages are included under `web/`. They are static and read the 
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open **http://127.0.0.1:8000/web/plant-energy.html** for the project Hub. Select **Launch Studio** to replay a historical day in a separate tab. Change the date, reveal the measured curve, compare last week, and try a clearly marked tariff scenario. Or open **http://127.0.0.1:8000/web/plant-energy-studio.html** directly. No external scripts or data API are needed. Brand/home/contact links lead to the public CleverStreams company site. Do not double-click the HTML files: browsers typically prevent local files from fetching JSON.
+After starting the local server, open `http://127.0.0.1:8000/web/plant-energy.html` for the project Hub. This address works only on the computer running that server; for the public demo, use the live links above. Select **Launch Studio** to replay a historical day in a separate tab. Change the date, reveal the measured curve, compare last week, and try a clearly marked tariff scenario. Or open `http://127.0.0.1:8000/web/plant-energy-studio.html` directly. No external scripts or data API are needed. Brand/home/contact links lead to the public CleverStreams company site. Do not double-click the HTML files: browsers typically prevent local files from fetching JSON.
 
 ## From meter to decision
 
